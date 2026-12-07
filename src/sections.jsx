@@ -13,7 +13,6 @@ export function Hero() {
   }
   return (
     <header className="hero" onPointerMove={onMove}>
-      <div className="hero-bg" aria-hidden="true" />
       <div className="wrap hero-in">
         <p className="hero-role mono">{site.roles.join('  ·  ')}</p>
         <h1>{site.name}</h1>
