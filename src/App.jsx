@@ -18,7 +18,7 @@ function useTheme() {
   const [t, setT] = useState(() => document.documentElement.dataset.theme || 'dark')
   useEffect(() => {
     document.documentElement.dataset.theme = t
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#08090b' : '#fbfbfc')
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', t === 'dark' ? '#161931' : '#f6f1fb')
     try { localStorage.setItem('theme', t) } catch {}
   }, [t])
   return [t, () => setT(t === 'dark' ? 'light' : 'dark')]
