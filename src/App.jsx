@@ -1,26 +1,28 @@
 import { useEffect, useState } from 'react'
 import { site, projects } from './content.js'
-import { Hero, About, Experience, Projects, Skills, Education, Certifications, Research, Extracurricular, GithubActivity, Contact, Footer, href } from './sections.jsx'
+import { Hero, About, Experience, Projects, Skills, Education, Certifications, Research, Extracurricular, Contact, Footer, href } from './sections.jsx'
 import { ProjectPage, Resume, NotFound } from './pages.jsx'
 import { Arrow } from './ui.jsx'
 
 const sections = [
-  { id: 'projects', label: 'Projects', Page: Projects },
-  { id: 'experience', label: 'Experience', Page: Experience },
-  { id: 'about', label: 'About', Page: About },
-  { id: 'skills', label: 'Skills', Page: Skills },
-  { id: 'github', label: 'GitHub activity', Page: GithubActivity },
-  { id: 'certifications', label: 'Certifications', Page: Certifications },
-  { id: 'education', label: 'Education', Page: Education },
-  { id: 'interests', label: 'Research interests', Page: Research },
-  { id: 'activities', label: 'Extracurricular', Page: Extracurricular },
-  { id: 'contact', label: 'Contact', Page: Contact },
+  { id: 'projects', label: 'Projects', description: "Applications, research and tools", Page: Projects },
+  { id: 'experience', label: 'Experience', description: "Applied AI and backend work", Page: Experience },
+  { id: 'about', label: 'About', description: "Background and approach", Page: About },
+  { id: 'skills', label: 'Skills', description: "Languages, frameworks and tools", Page: Skills },
+  { id: 'certifications', label: 'Certifications', description: "Courses and credential links", Page: Certifications },
+  { id: 'education', label: 'Education', description: "Degree and areas of study", Page: Education },
+  { id: 'interests', label: 'Research interests', description: "Topics I’m exploring", Page: Research },
+  { id: 'activities', label: 'Extracurricular', description: "College football and teamwork", Page: Extracurricular },
+  { id: 'contact', label: 'Contact', description: "Email and social profiles", Page: Contact },
 ]
-const primary = ['projects', 'experience', 'skills', 'github', 'contact']
+const primary = ['projects', 'experience', 'skills', 'certifications', 'contact']
 
 // Hash routes support direct links on GitHub Pages.
 function useRoute() {
-  const read = () => location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '')
+  const read = () => {
+    const path = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/\/$/, '')
+    return path === 'github' ? 'projects' : path
+  }
   const [path, setPath] = useState(read)
   useEffect(() => {
     const update = () => setPath(read())
@@ -37,7 +39,7 @@ function Nav({ path }) {
     <div className="nav">
       <div className="wrap nav-in">
         <a className="brand" href={href('')} aria-label={site.name + ', home'}>
-          <span className="mono-mark">{site.monogram}</span><span className="brand-name">{site.name}</span>
+          <img className="brand-art" src="img/raiden-mark.webp" alt="" width="36" height="36" /><span className="brand-name">{site.name}</span>
         </a>
         <nav id="menu" className={open ? 'open' : ''} aria-label="Primary">
           {sections.filter(({ id }) => primary.includes(id)).map(({ id, label }) => (
@@ -77,7 +79,14 @@ export default function App() {
             <nav className="wrap directory" aria-labelledby="directory-title">
               <h2 id="directory-title">Explore the portfolio</h2>
               <ul>
-                {sections.map(({ id, label }) => <li key={id}><a href={href(id)}>{label}<Arrow dir="up-right" /></a></li>)}
+                {sections.map(({ id, label, description }) => (
+                  <li key={id}>
+                    <a href={href(id)}>
+                      <span><strong>{label}</strong><small>{description}</small></span>
+                      <Arrow dir="up-right" />
+                    </a>
+                  </li>
+                ))}
               </ul>
             </nav>
           </>
