@@ -93,13 +93,13 @@ export const skills = [
 // Exactly as listed on LinkedIn. `url` is the verification link: add it and a "Verify" link appears.
 // `image` is an optional certificate image in /public/img.
 export const certifications = [
-  { title: 'Grok Bot for Marketing', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203047745', skills: ['Marketing'], url: null, image: null },
-  { title: 'Directing Agents', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203046244', skills: ['Artificial Intelligence (AI)'], url: null, image: null },
-  { title: 'Fundamentals of Predictive Project Management', issuer: 'Project Management Institute', issued: 'Dec 2026', credentialId: null, skills: ['Project Management'], url: null, image: null },
-  { title: 'Deploying and Evaluating GenAI Apps with MongoDB', issuer: 'MongoDB', issued: 'Dec 2026', credentialId: null, skills: ['MongoDB', 'Artificial Intelligence (AI)'], url: null, image: null },
+  { title: 'Grok Bot for Marketing', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203047745', skills: ['Marketing'], url: 'https://www.credential.net/c1c50b60-4159-4427-8e56-767b89802698', image: null },
+  { title: 'Directing Agents', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203046244', skills: ['Artificial Intelligence (AI)'], url: 'https://www.credential.net/46c73391-d7a3-4fa3-9755-dafccd8917bb', image: null },
+  { title: 'Fundamentals of Predictive Project Management', issuer: 'Project Management Institute', issued: 'Dec 2026', credentialId: null, skills: ['Project Management'], url: 'https://www.credly.com/badges/c70384ad-a220-4c36-a376-e18915a6d042/linked_in_profile', image: null },
+  { title: 'Deploying and Evaluating GenAI Apps with MongoDB', issuer: 'MongoDB', issued: 'Dec 2026', credentialId: null, skills: ['MongoDB', 'Artificial Intelligence (AI)'], url: 'https://www.credly.com/badges/36798b1f-59aa-41ae-8b9a-13c2ff6a8a32/linked_in_profile', image: null },
   { title: 'Ethics of AI', issuer: 'University of Helsinki', issued: 'Dec 2026', credentialId: null, skills: ['Artificial Intelligence (AI)', 'AI ethics'], url: null, image: null },
-  { title: 'AI Literacy', issuer: 'IBM', issued: 'Dec 2026', credentialId: null, skills: ['Artificial Intelligence (AI)'], url: null, image: null },
-  { title: 'Getting Started with Generative AI', issuer: 'IBM', issued: 'Dec 2026', credentialId: null, skills: [], url: null, image: null },
+  { title: 'AI Literacy', issuer: 'IBM SkillsBuild', issued: 'Dec 2026', credentialId: null, skills: ['Artificial Intelligence (AI)'], url: 'https://www.credly.com/badges/097b7531-cb45-4ee5-b164-b136a7c0dd4e/linked_in_profile', image: null },
+  { title: 'Getting Started with Generative AI', issuer: 'IBM SkillsBuild', issued: 'Dec 2026', credentialId: null, skills: [], url: 'https://www.credly.com/badges/a3f1490d-c5ea-4bf4-8ca4-6c0051c190a9/linked_in_profile', image: null },
 ]
 
 export const interests = [
