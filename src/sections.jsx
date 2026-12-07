@@ -72,7 +72,7 @@ export function Projects() {
     </div>
   )
   return (
-    <Section id="projects" title="Projects" lead={`Every public project, strongest first. ${projects.filter((p) => !p.hidden).length} in total.`}>
+    <Section id="projects" title="Projects" lead={`Ordered by relevance to AI research and software engineering. ${projects.filter((p) => !p.hidden).length} in total.`}>
       <Chips label="Category" options={projectFilters.category} value={cat} set={setCat} />
       <Chips label="Technology" options={projectFilters.tech} value={tech} set={setTech} />
       <p className="sr" aria-live="polite">{list.length} projects shown</p>

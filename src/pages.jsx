@@ -39,17 +39,20 @@ export function ProjectPage({ slug }) {
       <p className="status inline">{p.status}</p>
       <h1 className="page-title">{p.name}</h1>
       <p className="hero-head">{p.tagline}</p>
-      <div className="cta">
-        <a className="btn primary" href={`https://github.com/${ghUser}/${p.repo}`}>View repository <Arrow dir="up-right" /></a>
+      {(p.repo || p.site) && <div className="cta">
+        {p.repo && <a className="btn primary" href={`https://github.com/${ghUser}/${p.repo}`}>View repository <Arrow dir="up-right" /></a>}
         {p.site && <a className="btn" href={p.site}>Project website <Arrow dir="up-right" /></a>}
-      </div>
+      </div>}
       {p.image && <img className="pshot big" src={p.image} alt={p.imageAlt} width="1280" height="800" />}
       <div className="detail">
         <div>
-          <h2>Overview</h2>
-          <p>{p.summary}</p>
-          <h2>What’s in it</h2>
-          <ul className="bullets">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+          {p.summary && <><h2>Overview</h2><p>{p.summary}</p></>}
+          {p.highlights?.length > 0 && (
+            <>
+              <h2>What’s in it</h2>
+              <ul className="bullets">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+            </>
+          )}
           {p.note && (<><h2>Worth knowing</h2><p className="note">{p.note}</p></>)}
         </div>
         <aside>
@@ -65,8 +68,7 @@ export function ProjectPage({ slug }) {
               </ul>
             </>
           )}
-          <h2>Live from GitHub</h2>
-          <RepoStats repo={p.repo} />
+          {p.repo && <><h2>Live from GitHub</h2><RepoStats repo={p.repo} /></>}
         </aside>
       </div>
       <nav className="pager" aria-label="More projects">
@@ -97,7 +99,7 @@ export function Resume() {
         <h3>{education.degree}</h3>
         <p>{education.school}, {education.university}. CGPA {education.cgpa}. {education.status}.</p>
         <h2>Projects</h2>
-        <ul>{projects.filter((p) => !p.hidden).map((p) => <li key={p.slug}><b>{p.name}</b>: {p.tagline} <span className="r-url">github.com/{ghUser}/{p.repo}</span></li>)}</ul>
+        <ul>{projects.filter((p) => !p.hidden).map((p) => <li key={p.slug}><b>{p.name}</b>: {p.tagline} {p.repo && <span className="r-url">github.com/{ghUser}/{p.repo}</span>}</li>)}</ul>
         <h2>Skills</h2>
         <ul className="r-skills">{skills.map((g) => <li key={g.group}><b>{g.group}:</b> {g.items.map((s) => s.name).join(', ')}</li>)}</ul>
         <h2>Certifications</h2>

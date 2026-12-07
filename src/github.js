@@ -32,8 +32,8 @@ export function useGithub(path) {
 export const ghUser = site.github
 export const fmtDate = (iso, opts = { month: 'short', year: 'numeric' }) => new Date(iso).toLocaleDateString('en', opts)
 
-const activityProjects = projects.filter((project) => !project.hidden)
-const activityRepos = [...activityProjects.map((project) => project.repo), site.github]
+const activityProjects = projects.filter((project) => !project.hidden && project.repo)
+const activityRepos = activityProjects.map((project) => project.repo)
 const activityRepoNames = new Set(activityRepos.map((repo) => `${ghUser}/${repo}`.toLowerCase()))
 const excludedText = /security[ _-]*agent|threat[ _-]*detection/i
 
