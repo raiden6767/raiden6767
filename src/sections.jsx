@@ -7,6 +7,7 @@ export const href = (path) => '#/' + path
 
 export function Hero() {
   const onMove = (e) => {
+    if (e.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mx', e.clientX - r.left + 'px')
     e.currentTarget.style.setProperty('--my', e.clientY - r.top + 'px')

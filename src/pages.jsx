@@ -111,10 +111,10 @@ export function Resume() {
 
 export function NotFound() {
   return (
-    <main className="wrap page nf">
+    <div className="wrap page nf">
       <h1 className="page-title">404</h1>
       <p className="hero-head">That page doesn’t exist, or it moved.</p>
       <a className="btn primary" href={href('')}>Back to the portfolio <Arrow /></a>
-    </main>
+    </div>
   )
 }

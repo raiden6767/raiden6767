@@ -30,7 +30,7 @@ export function Section({ id, title, lead, children }) {
   return (
     <section id={id} className="sec" aria-labelledby={id + '-h'}>
       <div className="sec-head">
-        <Reveal><h2 id={id + '-h'}>{title}</h2>{lead && <p className="lead">{lead}</p>}</Reveal>
+        <Reveal><h1 id={id + '-h'}>{title}</h1>{lead && <p className="lead">{lead}</p>}</Reveal>
       </div>
       <div className="sec-body">{children}</div>
     </section>
