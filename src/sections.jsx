@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { site, about, objective, philosophy, experience, education, skills, certifications, interests, extracurricular, projects, projectFilters } from './content.js'
-import { useGithub, ghUser, fmtDate } from './github.js'
+import { useGithub, useRecentCommits, portfolioEvents, ghUser, fmtDate } from './github.js'
 import { Icon, Arrow, Reveal, Section, Skeleton, Tag } from './ui.jsx'
 
 export const href = (path) => '#/' + path
@@ -72,7 +72,7 @@ export function Projects() {
     </div>
   )
   return (
-    <Section id="projects" title="Projects" lead={`Every public project, strongest first. ${projects.filter((p) => !p.hidden).length} in total.`}>
+    <Section id="projects" title="Projects" lead={`Ordered by relevance to AI research and software engineering. ${projects.filter((p) => !p.hidden).length} in total.`}>
       <Chips label="Category" options={projectFilters.category} value={cat} set={setCat} />
       <Chips label="Technology" options={projectFilters.tech} value={tech} set={setTech} />
       <p className="sr" aria-live="polite">{list.length} projects shown</p>
@@ -167,14 +167,19 @@ export function Extracurricular() {
 }
 
 function Heatmap({ events }) {
-  // Build 13 weeks of daily counts from real public events (GitHub only exposes ~90 days).
+  // Use UTC for both GitHub event dates and calendar cells.
   const { cells, total } = useMemo(() => {
     const counts = {}
-    events.forEach((e) => { const k = e.created_at.slice(0, 10); counts[k] = (counts[k] || 0) + (e.type === 'PushEvent' ? Math.max(1, e.payload?.commits?.length || e.payload?.size || 1) : 1) })
-    const today = new Date(); today.setHours(0, 0, 0, 0)
-    const start = new Date(today); start.setDate(start.getDate() - (13 * 7 - 1) - start.getDay())
+    events.forEach((event) => {
+      const day = event.created_at.slice(0, 10)
+      counts[day] = (counts[day] || 0) + 1
+    })
+    const today = new Date()
+    today.setUTCHours(0, 0, 0, 0)
+    const start = new Date(today)
+    start.setUTCDate(start.getUTCDate() - 12 * 7 - start.getUTCDay())
     const out = []; let sum = 0
-    for (let d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
+    for (let d = new Date(start); d <= today; d.setUTCDate(d.getUTCDate() + 1)) {
       const k = d.toISOString().slice(0, 10), n = counts[k] || 0; sum += n
       out.push({ k, n })
     }
@@ -183,10 +188,10 @@ function Heatmap({ events }) {
   const lvl = (n) => (n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n < 16 ? 3 : 4)
   return (
     <figure className="heat">
-      <div className="heat-grid" role="img" aria-label={`${total} public contributions in the last 13 weeks`}>
+      <div className="heat-grid" role="img" aria-label={`${total} sampled public events in the past 13 calendar weeks`}>
         {cells.map((c) => <i key={c.k} className={'l' + lvl(c.n)} title={`${c.n} on ${c.k}`} />)}
       </div>
-      <figcaption className="muted small">{total} public contributions in the last 13 weeks, from GitHub's public events feed (GitHub exposes about 90 days).</figcaption>
+      <figcaption className="muted small">{total} public events across portfolio repositories within the past 13 calendar weeks, sampled from GitHub’s latest 100 public events.</figcaption>
     </figure>
   )
 }
@@ -197,7 +202,7 @@ export function GithubActivity() {
   const events = useGithub(`users/${ghUser}/events/public?per_page=100`)
   const own = repos.data?.filter((r) => !r.fork) ?? []
   const stars = own.reduce((a, r) => a + r.stargazers_count, 0)
-  const pushes = (events.data ?? []).filter((e) => e.type === 'PushEvent').slice(0, 5)
+  const recent = useRecentCommits()
   const failed = user.error || repos.error
   return (
     <Section id="github" title="GitHub activity" lead="Live from the public GitHub API.">
@@ -211,19 +216,23 @@ export function GithubActivity() {
           <div><dt>On GitHub since</dt><dd>{user.data ? new Date(user.data.created_at).getFullYear() : <Skeleton w="3.5rem" h={28} />}</dd></div>
         </dl>
       )}
-      <Reveal>{events.loading ? <Skeleton h={120} className="block" /> : events.error ? <p className="muted">Activity graph unavailable.</p> : <Heatmap events={events.data} />}</Reveal>
-      <h3 className="subhead">Recent pushes</h3>
-      <ul className="feed">
-        {events.loading && [0, 1, 2].map((i) => <li key={i}><Skeleton h={18} /></li>)}
-        {pushes.map((e) => (
-          <li key={e.id}>
-            <a href={`https://github.com/${e.repo.name}`}><span className="mono">{e.repo.name.split('/')[1]}</span></a>
-            <span className="muted">{e.payload.commits?.[e.payload.commits.length - 1]?.message.split('\n')[0] ?? 'Pushed commits'}</span>
-            <time className="muted mono" dateTime={e.created_at}>{fmtDate(e.created_at, { month: 'short', day: 'numeric' })}</time>
-          </li>
-        ))}
-        {!events.loading && !events.error && !pushes.length && <li className="muted">No public pushes in the last 90 days.</li>}
-      </ul>
+      <Reveal>{events.loading ? <Skeleton h={120} className="block" /> : events.error ? <p className="muted">Activity graph unavailable.</p> : <Heatmap events={portfolioEvents(events.data)} />}</Reveal>
+      <h3 className="subhead">Recent commits</h3>
+      <p className="muted small">Commits by {site.name} on the default branches of portfolio repositories.</p>
+      {!recent && <p role="status" className="muted">Loading recent commits…</p>}
+      {recent?.failedRepos > 0 && <p role="status" className="muted">Commit history is unavailable for {recent.failedRepos} {recent.failedRepos === 1 ? 'repository' : 'repositories'} right now.</p>}
+      {recent && !recent.failedRepos && !recent.commits.length && <p className="muted">No public commits found.</p>}
+      {recent?.commits.length > 0 && (
+        <ul className="feed">
+          {recent.commits.map(({ sha, repo, title, date }) => (
+            <li key={`${repo}/${sha}`}>
+              <span className="mono">{repo}</span>
+              <span><a className="link" href={`https://github.com/${ghUser}/${repo}/commit/${sha}`}>{title || sha.slice(0, 7)}</a></span>
+              <time className="muted mono" dateTime={date}>{fmtDate(date, { month: 'short', day: 'numeric' })}</time>
+            </li>
+          ))}
+        </ul>
+      )}
       <a className="btn sm" href={`https://github.com/${ghUser}`}>Open GitHub profile <Arrow dir="up-right" /></a>
     </Section>
   )

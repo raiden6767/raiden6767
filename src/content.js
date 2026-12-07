@@ -93,13 +93,13 @@ export const skills = [
 // Exactly as listed on LinkedIn. `url` is the verification link: add it and a "Verify" link appears.
 // `image` is an optional certificate image in /public/img.
 export const certifications = [
-  { title: 'Grok Bot for Marketing', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203047745', skills: ['Marketing'], url: null, image: null },
-  { title: 'Directing Agents', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203046244', skills: ['Artificial Intelligence (AI)'], url: null, image: null },
-  { title: 'Fundamentals of Predictive Project Management', issuer: 'Project Management Institute', issued: 'Dec 2026', credentialId: null, skills: ['Project Management'], url: null, image: null },
-  { title: 'Deploying and Evaluating GenAI Apps with MongoDB', issuer: 'MongoDB', issued: 'Dec 2026', credentialId: null, skills: ['MongoDB', 'Artificial Intelligence (AI)'], url: null, image: null },
+  { title: 'Grok Bot for Marketing', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203047745', skills: ['Marketing'], url: 'https://www.credential.net/c1c50b60-4159-4427-8e56-767b89802698', image: null },
+  { title: 'Directing Agents', issuer: 'SpaceX Super Intelligence', issued: 'Dec 2026', credentialId: '203046244', skills: ['Artificial Intelligence (AI)'], url: 'https://www.credential.net/46c73391-d7a3-4fa3-9755-dafccd8917bb', image: null },
+  { title: 'Fundamentals of Predictive Project Management', issuer: 'Project Management Institute', issued: 'Dec 2026', credentialId: null, skills: ['Project Management'], url: 'https://www.credly.com/badges/c70384ad-a220-4c36-a376-e18915a6d042/linked_in_profile', image: null },
+  { title: 'Deploying and Evaluating GenAI Apps with MongoDB', issuer: 'MongoDB', issued: 'Dec 2026', credentialId: null, skills: ['MongoDB', 'Artificial Intelligence (AI)'], url: 'https://www.credly.com/badges/36798b1f-59aa-41ae-8b9a-13c2ff6a8a32/linked_in_profile', image: null },
   { title: 'Ethics of AI', issuer: 'University of Helsinki', issued: 'Dec 2026', credentialId: null, skills: ['Artificial Intelligence (AI)', 'AI ethics'], url: null, image: null },
-  { title: 'AI Literacy', issuer: 'IBM', issued: 'Dec 2026', credentialId: null, skills: ['Artificial Intelligence (AI)'], url: null, image: null },
-  { title: 'Getting Started with Generative AI', issuer: 'IBM', issued: 'Dec 2026', credentialId: null, skills: [], url: null, image: null },
+  { title: 'AI Literacy', issuer: 'IBM SkillsBuild', issued: 'Dec 2026', credentialId: null, skills: ['Artificial Intelligence (AI)'], url: 'https://www.credly.com/badges/097b7531-cb45-4ee5-b164-b136a7c0dd4e/linked_in_profile', image: null },
+  { title: 'Getting Started with Generative AI', issuer: 'IBM SkillsBuild', issued: 'Dec 2026', credentialId: null, skills: [], url: 'https://www.credly.com/badges/a3f1490d-c5ea-4bf4-8ca4-6c0051c190a9/linked_in_profile', image: null },
 ]
 
 export const interests = [
@@ -114,8 +114,8 @@ export const extracurricular = {
   skills: ['Teamwork', 'Leadership', 'Communication', 'Discipline', 'Strategic thinking', 'Adaptability', 'Time management', 'Performing under pressure'],
 }
 
-// Order = display order: strongest work first. `featured` projects get the large layout.
-// Descriptions are drawn from each repository's own README; nothing here is a claim the README doesn't make.
+// Order reflects relevance to AI research and software engineering, then project depth.
+// Set repo only for projects whose repository can be linked publicly.
 export const projects = [
   {
     slug: 'privcord', repo: 'PrivCord', name: 'PrivCord', featured: true,
@@ -124,6 +124,11 @@ export const projects = [
     tech: ['Rust', 'TypeScript', 'Kotlin', 'Tauri', 'WebRTC'],
     status: 'Active · not yet independently audited',
     site: 'https://raiden6767.github.io/PrivCord/',
+    resources: [
+      { label: 'Architecture', url: 'https://raiden6767.github.io/PrivCord/architecture/' },
+      { label: 'Self-hosting guide', url: 'https://raiden6767.github.io/PrivCord/server/' },
+      { label: 'Downloads', url: 'https://github.com/raiden6767/PrivCord/releases' },
+    ],
     image: 'img/privcord.webp', imageAlt: 'PrivCord desktop app showing an encrypted group chat in the dark theme',
     summary: 'A messenger with no phone number or email sign-up. Friends are added with a QR code or six words, and messages travel device to device over WebRTC, with optional self-hosted relays for offline delivery. The apps share a Rust messaging engine.',
     highlights: [
@@ -137,20 +142,9 @@ export const projects = [
     note: 'The README keeps an explicit table of what is and is not tested (for example, Bluetooth and Android groups are not yet verified on real hardware) and states the project has not been independently audited.',
   },
   {
-    slug: 'finos', repo: 'FinOS', name: 'FinOS', featured: true,
-    tagline: 'Paper-trading terminal for learning markets without risking real money.',
-    category: ['FinTech'],
-    tech: ['Python', 'Flask', 'SQLite', 'JavaScript'],
-    status: 'In development',
-    summary: 'Each account opens with $10,000 in virtual USD to trade 107 synthetic instruments across stocks, ETFs, mutual funds, bonds, forex, crypto and commodity futures, plus fictional IPOs. Prices follow a fixed, offline synthetic scenario; there is no live feed or broker connection.',
-    highlights: [
-      'Market, limit, stop and stop-limit orders; bracket, OCO and trailing orders; IOC and FOK on a simulated order book.',
-      'Short selling with margin and long/spread options priced with Black-Scholes.',
-      'Balanced cash journals, FIFO lot accounting, simulated fees and settlement rules, reconciled by a built-in command.',
-      'Charts with SMA, EMA, Bollinger and other indicators, a historical replay mode, equity curve, drawdown and Sharpe analytics, and a leaderboard.',
-      'Automated test suite and database migrations.',
-    ],
-    note: 'AI mentoring is not built. The README describes it as a possible future, optional integration.',
+    slug: "piree", name: "Piree",
+    tagline: "AI workspace with persistent conversation memory, document retrieval and task automation.",
+    category: ["Artificial Intelligence"], tech: ["Python", "FastAPI", "Next.js"], status: "Private repository",
   },
   {
     slug: 'flymind', repo: 'neuronactivation', name: 'FlyMind', featured: true,
@@ -163,23 +157,57 @@ export const projects = [
       'Synapse-level graph from published electron-microscopy reconstructions; rate-based and leaky integrate-and-fire dynamics.',
       'Local plasticity hypotheses (Hebbian, STDP, reward-modulated) with no global backpropagation in the primary model.',
       'Baselines (random walk, MLP/RL) and ablation controls (shuffled weights, randomised graph, lesions).',
-      'Reproducible experiment runs, figures and tests kept in the repository.',
+      'A synchronized viewer shows movement in the 2D arena alongside neural activation. Simplified visual inputs drive ring-neuron currents, and premotor activity maps to movement and turns.',
+      'Reproducible experiment runs, figures and tests are kept in the repository.',
     ],
     note: 'It is an experiment in whether biological wiring helps. The repository makes no claim of matching real fly behaviour.',
   },
   {
-    slug: 'threat-detection', repo: 'threat-detection', name: 'Hybrid Cybersecurity Threat Detection', featured: true,
-    tagline: 'Explainable threat-detection platform combining rules, behaviour analytics and anomaly detection.',
-    category: ['Cybersecurity', 'Artificial Intelligence'],
-    tech: ['Python'],
+    slug: 'finos', repo: 'FinOS', name: 'FinOS', featured: true,
+    tagline: 'Paper-trading terminal for learning markets without risking real money.',
+    category: ['FinTech'],
+    tech: ['Python', 'Flask', 'SQLite', 'JavaScript'],
     status: 'In development',
-    summary: 'A planned hybrid pipeline: ingestion, event normalisation, feature extraction, then rules, behavioural baselines and ML anomaly detection feeding correlation, risk scoring and MITRE ATT&CK mapping. Built on public benchmark datasets and synthetic data only.',
+    summary: 'Each account opens with $10,000 in virtual USD to trade 107 synthetic instruments across stocks, ETFs, mutual funds, bonds, forex, crypto and commodity futures, plus fictional IPOs. Prices follow a fixed, offline synthetic scenario; there is no live feed or broker connection.',
     highlights: [
-      'The README’s phase table marks project foundation, data ingestion, event normalisation and feature engineering as complete.',
-      'Detection engines, correlation, REST API and dashboard are listed as not started.',
-      'Designed around explainable alerts and a documented evaluation methodology.',
+      'Market, limit, stop and stop-limit orders; bracket, OCO and trailing orders; IOC and FOK on a simulated order book.',
+      'Short selling with margin and long/spread options priced with Black-Scholes.',
+      'Balanced cash journals, FIFO lot accounting, simulated fees and settlement rules, reconciled by a built-in command.',
+      'Charts with SMA, EMA, Bollinger and other indicators, a historical replay mode, equity curve, drawdown and Sharpe analytics, and a leaderboard.',
+      'The simulator uses four predefined market sessions. Display ticks animate the terminal, while order fills use the current session price.',
+      'Trading state persists in SQLite. The repository includes a test suite, database migrations and a Windows launcher.',
     ],
-    note: 'No evaluation results are reported yet, and the README says metrics will apply only to the public datasets used.',
+    note: 'AI mentoring is not built. The README describes it as a possible future, optional integration.',
+  },
+  {
+    slug: "enterprise-control-plane", name: "Enterprise Control Plane",
+    tagline: "Desktop workspace for reviewing infrastructure inventory, alerts, findings and audit evidence in one place.",
+    category: ["Developer Tools"], tech: ["Go", "C#", "PostgreSQL"], status: "Private repository",
+  },
+  {
+    slug: "failurelab", name: "FailureLab",
+    tagline: "Simulates service failures and replays repeatable scenarios to check whether a system recovers as expected.",
+    category: ["Developer Tools"], tech: ["Go"], status: "Private repository",
+  },
+  {
+    slug: "scope", name: "Scope",
+    tagline: "Maps infrastructure dependencies and shows which services could be affected by a proposed change.",
+    category: ["Developer Tools"], tech: ["Go", "PostgreSQL"], status: "Private repository",
+  },
+  {
+    slug: 'universal-text-parser', repo: 'textparser', name: 'Universal Text Parser', featured: false,
+    tagline: 'Local natural-language command parser for Python, with no LLM or cloud API.',
+    category: ['Artificial Intelligence', 'Developer Tools'],
+    tech: ['Python'],
+    status: 'Built',
+    summary: 'A deterministic intent-matching pipeline (exact, alias, fuzzy and optional TF-IDF) with entity extraction, compound-command parsing, a query generator for database filters and an agent bridge that exports tool-calling schemas.',
+    highlights: ['Strict thresholds to avoid false positives.', 'Exports registered intents as OpenAI, Anthropic and LangChain tool schemas, and produces structured filters for SQL, MongoDB and Elasticsearch.', 'Examples, tests and benchmarks are included.'],
+    note: null,
+  },
+  {
+    slug: "content-moderation-api", name: "Content Moderation API",
+    tagline: "Self-hosted API that checks images, GIFs and videos for explicit content and returns a moderation decision.",
+    category: ["Artificial Intelligence"], tech: ["ONNX Runtime"], status: "Private repository",
   },
   {
     slug: 'evenbetterdiscord', repo: 'EvenBetterDiscord', name: 'EvenBetterDiscord', featured: false,
@@ -188,7 +216,7 @@ export const projects = [
     tech: ['Rust', 'WebAssembly'],
     status: 'Foundation built',
     summary: 'A Rust workspace with a capability-gated adapter manager, WASM plugin runtime with fuel and memory limits, theme validation, and a local marketplace with SHA-256 integrity checks and Ed25519 publisher signatures. It runs against an offline mock client; Discord integration is intentionally disabled.',
-    highlights: ['Plugin manifests with explicit permission grants.', 'Native egui desktop window and a CLI with self-check and diagnostics.', 'Format, lint, MSRV and test CI on Linux, Windows and macOS.'],
+    highlights: ['Plugin manifests with explicit permission grants.', 'Native egui desktop window and a CLI with self-check and diagnostics.', 'Publisher tools generate signing keys and pack signed plugins. An adapter conformance check exercises the client interface against a deterministic mock.', 'Format, lint, MSRV and test CI on Linux, Windows and macOS.'],
     note: 'The README states plainly that this is a working foundation, not a claim of Discord compatibility.',
   },
   {
@@ -212,24 +240,64 @@ export const projects = [
     note: null,
   },
   {
+    slug: "recovery-ledger", name: "Recovery Ledger",
+    tagline: "Verifies that PostgreSQL backups can be restored, checks data integrity and records signed recovery evidence.",
+    category: ["Developer Tools"], tech: ["Python", "PostgreSQL", "Docker"], status: "Private repository",
+  },
+  {
+    slug: "costsignal", name: "CostSignal",
+    tagline: "Windows app for reviewing AWS spending anomalies, forecasting budgets and identifying potentially idle resources.",
+    category: ["FinTech"], tech: ["C#", "WPF"], status: "Private repository",
+  },
+  {
+    slug: "machine-identity-governance", name: "Machine Identity Governance",
+    tagline: "Inventories service identities, flags credential risks and routes remediation to owners.",
+    category: ["Cybersecurity"], tech: ["C#", "WPF"], status: "Private repository",
+  },
+  {
+    slug: "governance", name: "Governance",
+    tagline: "Evaluates audit evidence against versioned rules and produces signed records that reviewers can verify.",
+    category: ["Developer Tools"], tech: ["Python", "Flask"], status: "Private repository",
+  },
+  {
+    slug: "supply-chain-risk", name: "Supply Chain Risk",
+    tagline: "Links software bills of materials and advisories to deployed Kubernetes workloads to support release decisions.",
+    category: ["Cybersecurity"], tech: ["Kubernetes"], status: "Private repository",
+  },
+  {
+    slug: "data-lineage", name: "Data Lineage & Change Impact",
+    tagline: "Traces dbt and OpenLineage dependencies to identify datasets that a schema change could affect.",
+    category: ["Developer Tools"], tech: ["Python", "dbt"], status: "Private repository",
+  },
+  {
+    slug: "network-segmentation-verification", name: "Network Segmentation Verification",
+    tagline: "Checks whether an AWS network policy snapshot permits a specific connection and records the evidence.",
+    category: ["Cybersecurity"], tech: ["Python", "AWS"], status: "Private repository",
+  },
+  {
     slug: 'payrollpro', repo: 'salary', name: 'PayrollPro', featured: false,
     tagline: 'Native desktop payroll manager with LAN auto-discovery and sync.',
     category: ['Apps'],
     tech: ['Python', 'PyQt6', 'SQLite', 'Flask'],
     status: 'Built · v2.1.0',
     summary: 'A PyQt6 desktop app with attendance-based salary calculation, bulk PDF payslips, Excel/CSV import, rolling database backups, and a LAN engine that elects a host and syncs a SQLite database to other machines over a Flask API.',
-    highlights: ['Smart payroll engine covering categories, allowances and deductions.', 'Automated backup and recovery.', 'Bulk PDF payslip generation.'],
+    highlights: ['Smart payroll engine covering categories, allowances and deductions.', 'Automated backup and recovery.', 'Bulk PDF payslip generation with fpdf2, plus roster and attendance imports from Excel and CSV.', 'UDP broadcasts discover nearby instances. The first instance hosts the database and subsequent instances connect over the LAN.'],
     note: null,
   },
   {
-    slug: 'universal-text-parser', repo: 'textparser', name: 'Universal Text Parser', featured: false,
-    tagline: 'Local natural-language command parser for Python, with no LLM or cloud API.',
-    category: ['Artificial Intelligence', 'Developer Tools'],
-    tech: ['Python'],
-    status: 'Built',
-    summary: 'A deterministic intent-matching pipeline (exact, alias, fuzzy and optional TF-IDF) with entity extraction, compound-command parsing, a query generator for database filters and an agent bridge that exports tool-calling schemas.',
-    highlights: ['Strict thresholds to avoid false positives.', 'Examples, tests and benchmarks included.'],
-    note: null,
+    slug: "discord-economy-bot", name: "Discord Economy Bot",
+    tagline: "Adds a virtual economy to Discord servers with rewards, shops, trading, quests and mini-games.",
+    category: ["Apps"], tech: ["Python", "discord.py"], status: "Private repository",
+  },
+  {
+    slug: "tsundere-simulator", name: "Tsundere Simulator",
+    tagline: "Java desktop visual novel with branching chapters, saved progress and fallback graphics when assets are missing.",
+    category: ["Apps"], tech: ["Java", "Swing"], status: "Private repository",
+  },
+  {
+    slug: "portfolio", repo: "raiden6767", name: "Portfolio Website",
+    tagline: "React portfolio with project pages, a printable r\u00e9sum\u00e9 and live GitHub activity.",
+    category: ["Apps"], tech: ["React", "Vite", "JavaScript"], status: "Active site",
   },
   {
     slug: 'batter', repo: 'Batter', name: 'Battery Inspector', featured: false,
@@ -251,6 +319,26 @@ export const projects = [
     highlights: ['No root, modified APKs or third-party dependencies.', 'Resumable runs with persisted state.'],
     note: null,
     hidden: false, // set true to remove it from the site
+  },
+  {
+    slug: "privcord-prototype", name: "PrivCord Prototype",
+    tagline: "Earlier version of PrivCord that explored QR pairing, encrypted direct messaging and experimental Bluetooth messaging.",
+    category: ["Apps"], tech: ["Rust"], status: "Private repository",
+  },
+  {
+    slug: "content-moderation-api-prototype", name: "Content Moderation API Prototype",
+    tagline: "Earlier version of the local media scanner with allow, review and block decisions for moderation tools.",
+    category: ["Artificial Intelligence"], tech: ["ONNX Runtime"], status: "Private repository",
+  },
+  {
+    slug: "discord-message-cleanup", name: "Discord Message Cleanup",
+    tagline: "Utility that automates bulk deletion of Discord messages.",
+    category: ["Developer Tools"], tech: ["Python", "JavaScript"], status: "Private repository",
+  },
+  {
+    slug: "sharex-fork", repo: "ShareX", name: "ShareX Fork",
+    tagline: "Personal fork of ShareX, the open-source Windows tool for screen capture, recording and file sharing.",
+    category: ["Apps"], tech: ["C#"], status: "Public fork",
   },
 ]
 
