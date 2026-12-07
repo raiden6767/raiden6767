@@ -1,30 +1,34 @@
 import { site, projects, experience, education, skills, certifications } from './content.js'
-import { useGithub, ghUser, fmtDate } from './github.js'
-import { Arrow, Skeleton, Tag } from './ui.jsx'
+import { useRepoSnapshot, ghUser, fmtDate } from './github.js'
+import { Arrow, Tag } from './ui.jsx'
 import { href } from './sections.jsx'
 
 function RepoStats({ repo }) {
-  const info = useGithub(`repos/${ghUser}/${repo}`)
-  const langs = useGithub(`repos/${ghUser}/${repo}/languages`)
-  if (info.error) return <p className="muted small">Live repository stats are unavailable right now.</p>
-  const total = langs.data ? Object.values(langs.data).reduce((a, b) => a + b, 0) : 0
+  const stats = useRepoSnapshot(repo)
+  if (!stats) return null
+  const { stars, pushed, commits, updated } = stats
   return (
-    <div className="repostats">
-      <dl className="gstats compact">
-        <div><dt>Stars</dt><dd>{info.data ? info.data.stargazers_count : <Skeleton w="2rem" h={24} />}</dd></div>
-        <div><dt>Created</dt><dd>{info.data ? fmtDate(info.data.created_at) : <Skeleton w="5rem" h={24} />}</dd></div>
-        <div><dt>Last push</dt><dd>{info.data ? fmtDate(info.data.pushed_at) : <Skeleton w="5rem" h={24} />}</dd></div>
-        <div><dt>Open issues</dt><dd>{info.data ? info.data.open_issues_count : <Skeleton w="2rem" h={24} />}</dd></div>
+    <section className="repostats" aria-label="GitHub snapshot">
+      <h2>GitHub snapshot</h2>
+      <dl className="gstats">
+        <div><dt>Stars</dt><dd>{stars}</dd></div>
+        <div><dt>Last push</dt><dd>{fmtDate(pushed)}</dd></div>
       </dl>
-      {langs.data && total > 0 && (
-        <div>
-          <div className="langbar" role="img" aria-label={'Languages: ' + Object.entries(langs.data).map(([k, v]) => `${k} ${Math.round((v / total) * 100)}%`).join(', ')}>
-            {Object.entries(langs.data).map(([k, v], i) => <i key={k} style={{ flex: v, '--i': i }} title={k} />)}
-          </div>
-          <ul className="legend small">{Object.entries(langs.data).slice(0, 6).map(([k, v], i) => <li key={k}><i style={{ '--i': i }} />{k} <span className="muted">{Math.round((v / total) * 100)}%</span></li>)}</ul>
-        </div>
+      {commits.length > 0 && (
+        <>
+          <h3>Recent commits</h3>
+          <ul className="commit-links">
+            {commits.map(({ sha, title, date }) => (
+              <li key={sha}>
+                <a className="link" href={`https://github.com/${ghUser}/${repo}/commit/${sha}`}>{title || sha.slice(0, 7)}</a>
+                <time className="muted small" dateTime={date}>{fmtDate(date)}</time>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
-    </div>
+      <p className="muted small">Updated <time dateTime={updated}>{fmtDate(updated, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</time></p>
+    </section>
   )
 }
 
@@ -45,7 +49,7 @@ export function ProjectPage({ slug }) {
       </div>}
       {p.image && <img className="pshot big" src={p.image} alt={p.imageAlt} width="1280" height="800" />}
       <div className="detail">
-        <div>
+        {(p.summary || p.highlights?.length || p.note) ? <div className="project-overview">
           {p.summary && <><h2>Overview</h2><p>{p.summary}</p></>}
           {p.highlights?.length > 0 && (
             <>
@@ -54,7 +58,7 @@ export function ProjectPage({ slug }) {
             </>
           )}
           {p.note && (<><h2>Worth knowing</h2><p className="note">{p.note}</p></>)}
-        </div>
+        </div> : null}
         <aside>
           <h2>Technology</h2>
           <ul className="tags">{p.tech.map((t) => <Tag key={t}>{t}</Tag>)}</ul>
@@ -68,7 +72,7 @@ export function ProjectPage({ slug }) {
               </ul>
             </>
           )}
-          {p.repo && <><h2>Live from GitHub</h2><RepoStats repo={p.repo} /></>}
+          {p.repo && <RepoStats repo={p.repo} />}
         </aside>
       </div>
       <nav className="pager" aria-label="More projects">

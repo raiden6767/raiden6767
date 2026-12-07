@@ -5,7 +5,7 @@
 export const site = {
   name: 'Anand Krishna K',
   alias: 'Raiden',
-  monogram: 'AK',
+  artwork: 'img/raiden-glass.webp',
   title: 'AI Researcher | Software Developer',
   status: 'Undergraduate student',
   location: 'Kerala, India',
@@ -296,7 +296,7 @@ export const projects = [
   },
   {
     slug: "portfolio", repo: "raiden6767", name: "Portfolio Website",
-    tagline: "React portfolio with project pages, a printable r\u00e9sum\u00e9 and live GitHub activity.",
+    tagline: "React portfolio with project pages, a printable r\u00e9sum\u00e9 and repository snapshots.",
     category: ["Apps"], tech: ["React", "Vite", "JavaScript"], status: "Active site",
   },
   {

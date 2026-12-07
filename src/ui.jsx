@@ -37,5 +37,4 @@ export function Section({ id, title, lead, children }) {
   )
 }
 
-export const Skeleton = ({ h = 16, w = '100%', className = '' }) => <span className={'skel ' + className} style={{ height: h, width: w }} aria-hidden="true" />
 export const Tag = ({ children }) => <li className="tag">{children}</li>
