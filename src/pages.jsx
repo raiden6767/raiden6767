@@ -57,6 +57,14 @@ export function ProjectPage({ slug }) {
           <ul className="tags">{p.tech.map((t) => <Tag key={t}>{t}</Tag>)}</ul>
           <h2>Category</h2>
           <ul className="tags">{p.category.map((t) => <Tag key={t}>{t}</Tag>)}</ul>
+          {p.resources && (
+            <>
+              <h2>Project resources</h2>
+              <ul className="bullets">
+                {p.resources.map(({ label, url }) => <li key={url}><a className="link" href={url}>{label}</a></li>)}
+              </ul>
+            </>
+          )}
           <h2>Live from GitHub</h2>
           <RepoStats repo={p.repo} />
         </aside>
